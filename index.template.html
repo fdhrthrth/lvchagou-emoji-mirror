@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{{PROJECT_NAME}} · Dream表情库导入源</title>
+<meta name="description" content="{{PROJECT_NAME}}：为 bbs1.org Dream表情库提供 {{TOTAL_ITEMS}} 个绿茶狗表情的静态镜像与导入清单。">
+<style>
+:root{
+  --bg:#f6f7f8;--panel:#fff;--line:#e3e5e7;--line-soft:#eef0f1;
+  --text:#111;--muted:#5b6167;--subtle:#7b8187;
+  --brand:#1f883d;--brand-dark:#1a7f37;--brand-soft:#eefaf3;
+  --radius:12px;--shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06)
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+a{color:var(--brand-dark)}
+.wrap{width:min(1080px,calc(100% - 40px));margin:0 auto}
+.hero{padding:56px 0 38px;background:linear-gradient(180deg,#fff 0%,#f6f7f8 100%);border-bottom:1px solid var(--line)}
+.eyebrow{margin:0 0 8px;color:var(--brand-dark);font-size:12.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase}
+h1{margin:0 0 12px;font-size:clamp(30px,4.4vw,44px);line-height:1.15;letter-spacing:-.03em}
+.lead{max-width:740px;margin:0 0 22px;color:var(--muted);font-size:16px}
+.import{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+.import-label{flex:0 0 auto;color:var(--subtle);font-size:13px}
+.import code{flex:1 1 300px;min-width:0;padding:7px 9px;border-radius:7px;background:var(--brand-soft);color:var(--brand-dark);font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-size:13px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--brand);color:var(--brand-dark);text-decoration:none}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:var(--brand-dark);color:#fff}
+.pending{color:#b45309}
+main{padding:38px 0 20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 34px}
+.stat{padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.stat strong{display:block;font-size:25px;line-height:1.2;letter-spacing:-.02em}
+.stat span{color:var(--subtle);font-size:12.5px}
+h2{margin:0 0 14px;font-size:21px;letter-spacing:-.01em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pack-card{display:grid;gap:10px;padding:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);box-shadow:var(--shadow)}
+.pack-thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pack-thumbs img{display:block;width:100%;aspect-ratio:1;object-fit:contain;padding:7px;border:1px solid var(--line-soft);border-radius:8px;background:#fff}
+.pack-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.pack-meta h3{margin:0;font-size:15px}
+.pack-meta span{color:var(--subtle);font-size:12px}
+.pack-card code{color:var(--subtle);font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.panel{margin:40px 0 0;padding:24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.panel p{margin:0 0 10px;color:var(--muted)}
+.panel ol{margin:0;padding-left:20px;color:var(--muted)}
+.panel li{margin:6px 0}
+.panel .fine{margin:12px 0 0;color:var(--subtle);font-size:12.5px}
+.license{display:grid;gap:8px}
+.license-row{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.license-row b{flex:0 0 84px;color:var(--subtle);font-size:12.5px;font-weight:600}
+.license-row span{color:var(--muted);font-size:13.5px;min-width:0;overflow-wrap:anywhere}
+.notice{margin-top:14px;padding:12px 14px;border:1px solid #fde68a;border-radius:10px;background:#fffbeb;color:#92400e;font-size:13px;line-height:1.6}
+footer{padding:30px 0 44px;margin-top:40px;border-top:1px solid var(--line);color:var(--subtle);font-size:12px}
+footer p{margin:4px 0}
+.toast{position:fixed;left:50%;bottom:26px;z-index:20;padding:9px 14px;border-radius:999px;background:#111;color:#fff;font-size:12.5px;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:720px){.hero{padding:36px 0 28px}.stats{grid-template-columns:1fr}.import{align-items:stretch}.import code{flex-basis:100%}.btn{width:100%}.panel{padding:18px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Dream表情库 · 镜像源</p>
+    <h1>{{PROJECT_NAME}}</h1>
+    <p class="lead">把「绿茶狗表情」整理成 Dream表情库 可直接导入的静态镜像：{{TOTAL_ITEMS}} 个表情、约 {{SIZE_MB}} MB。导入后图片保存在你自己的服务器，前台不会请求本站。</p>
+    <div class="import">
+      <span class="import-label">镜像导入地址</span>
+      <code>{{BASE_URL}}</code>
+      <button class="btn primary" type="button" id="copy-base" data-copy="{{BASE_URL_VALUE}}">复制地址</button>
+    </div>
+    <p class="fine">这是独立的镜像仓库，只负责导入；完整的表情墙、开源项目与授权说明在 <strong>{{EMOJI_REPO_LINK}}</strong>。</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="stats">
+    <div class="stat"><strong>{{TOTAL_PACKS}}</strong><span>套表情包</span></div>
+    <div class="stat"><strong>{{TOTAL_ITEMS}}</strong><span>个表情</span></div>
+    <div class="stat"><strong>{{SIZE_MB}} MB</strong><span>镜像体积</span></div>
+  </section>
+
+  <section>
+    <h2>表情包</h2>
+    <div class="grid">{{PACKS}}</div>
+  </section>
+
+  <section class="panel">
+    <h2>在 Dream表情库 中导入</h2>
+    <ol>
+      <li>复制上面的「镜像导入地址」，注意末尾带 <code>/</code>。</li>
+      <li>论坛后台 → 插件 → Dream表情库 → 「导入镜像表情包」，粘贴地址后点「导入并下载」。</li>
+      <li>下载完成后在「选择表情包」里勾选并保存。</li>
+    </ol>
+    <p class="fine">插件读取镜像根目录的 <a href="{{CATALOG_URL}}" target="_blank" rel="noopener">catalog.json</a>，图片按 <code>&lt;包ID&gt;/&lt;文件名&gt;</code> 下载。</p>
+  </section>
+
+  <section class="panel">
+    <h2>作者与授权</h2>
+    <div class="license">
+      <div class="license-row"><b>表情作者</b><span><a href="{{GITHUB_URL}}" target="_blank" rel="noopener">{{AUTHOR_GITHUB}}</a>（网名：{{AUTHOR_NAME}}）</span></div>
+      <div class="license-row"><b>表情仓库</b><span>{{EMOJI_REPO_LINK}}</span></div>
+      <div class="license-row"><b>表情许可</b><span><a href="{{LICENSE_URL}}" target="_blank" rel="noopener">绿茶狗表情使用许可协议（非商业）</a>：免费用于博客、论坛、社区等非商业场景；必须署名；禁止商用。所有使用 bbs1org 构建的 PHP 论坛已获特别授权。</span></div>
+      <div class="license-row"><b>代码许可</b><span><a href="LICENSE" target="_blank" rel="noopener">MIT License</a>（仅镜像站代码，不覆盖表情图片）</span></div>
+    </div>
+    <div class="notice">使用本镜像中的表情时，请注明作者 <strong>{{AUTHOR_GITHUB}}（{{AUTHOR_NAME}}）</strong> 和表情开源仓库地址 {{EMOJI_REPO_TEXT}}。禁止其他商业用途；所有使用 bbs1org 构建的 PHP 论坛已获特别授权，可直接使用。</div>
+  </section>
+</main>
+<footer class="wrap">
+  <p>表情版权归 {{AUTHOR_GITHUB}}（{{AUTHOR_NAME}}）所有。本仓库只做镜像与导入整理，不使用 MIT 覆盖表情图片。</p>
+  <p>完整表情墙与开源项目：{{EMOJI_REPO_LINK}}</p>
+  <p>© {{YEAR}} {{PROJECT_NAME}}.</p>
+</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+  var toastTimer = 0;
+  function toast(message) {
+    var box = document.getElementById('toast');
+    if (!box) return;
+    box.textContent = message;
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { box.classList.remove('show'); }, 1800);
+  }
+  function copyText(text) {
+    text = String(text || '');
+    if (!text) { toast('镜像地址为空，请部署到 Pages 后再复制'); return; }
+    var done = function () { toast('镜像地址已复制'); };
+    var fallback = function () {
+      var area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch (e) { toast('复制失败，请手动复制'); }
+      document.body.removeChild(area);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  var button = document.getElementById('copy-base');
+  if (button) button.addEventListener('click', function () { copyText(button.getAttribute('data-copy') || ''); });
+}());
+</script>
+</body>
+</html>
