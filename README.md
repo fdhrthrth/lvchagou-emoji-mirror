@@ -6,7 +6,7 @@
 - 表情作者：**GitHub [fdhrthrth](https://github.com/fdhrthrth)（网名：dream）**
 - 表情开源仓库：**https://github.com/fdhrthrth/lvchagou-emoji**
 - 镜像表情数：85 个
-- 镜像体积：约 3.7 MB
+- 镜像体积：约 4.2 MB
 - 表情许可：[LICENSE-EMOJI.md](LICENSE-EMOJI.md)（非商业、必须署名）
 - 代码许可：[LICENSE](LICENSE)（MIT，仅镜像站代码）
 
